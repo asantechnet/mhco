@@ -6,6 +6,8 @@ use App\Models\MediaItem;
 use App\Models\Program;
 use App\Models\ProgramCategory;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class MhcoProgramSeeder extends Seeder
@@ -44,9 +46,38 @@ class MhcoProgramSeeder extends Seeder
 
     private function media(string $originalName): MediaItem
     {
-        return MediaItem::query()
+        $existing = MediaItem::query()
             ->where('original_name', $originalName)
-            ->firstOr(fn (): never => throw new RuntimeException("MHCO program image [{$originalName}] was not found in the Media Library."));
+            ->first();
+
+        if ($existing) {
+            return $existing;
+        }
+
+        $source = base_path('../frontend/public/assets/media/'.$originalName);
+
+        if (! is_file($source)) {
+            throw new RuntimeException("MHCO program image [{$originalName}] was not found.");
+        }
+
+        $extension = pathinfo($source, PATHINFO_EXTENSION);
+        $path = 'media/'.Str::uuid().'.'.$extension;
+        $contents = file_get_contents($source);
+
+        if ($contents === false || ! Storage::disk('public')->put($path, $contents)) {
+            throw new RuntimeException("MHCO program image [{$originalName}] could not be imported.");
+        }
+
+        $dimensions = getimagesize($source) ?: [null, null];
+
+        return MediaItem::query()->create([
+            'path' => $path,
+            'original_name' => $originalName,
+            'mime_type' => mime_content_type($source) ?: 'image/png',
+            'file_size' => filesize($source),
+            'width' => $dimensions[0],
+            'height' => $dimensions[1],
+        ]);
     }
 
     /** @return array{type: string, content: list<array<string, mixed>>} */
