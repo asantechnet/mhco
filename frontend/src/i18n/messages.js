@@ -7,7 +7,6 @@ export const messages = {
       projects: "Projects", ongoingProjects: "Ongoing Projects", completedProjects: "Completed Projects",
       home: "Home",
       about: "About Us",
-      services: "Services",
       activities: "Programs",
       blog: "Media",
       jobs: "Jobs",
@@ -21,8 +20,8 @@ export const messages = {
       title: "Humanitarian and development support for communities in Afghanistan.",
       description:
         "MHCO is a national, non-governmental, non-political, and non-profit organization providing humanitarian and development services in health, education, protection, nutrition, livelihoods, food security, and organizational development.",
-      primaryAction: "Explore our work",
-      secondaryAction: "Connect with us",
+      primaryAction: "Our Work",
+      secondaryAction: "Contact",
     },
     aboutSection: {
       eyebrow: "About us",
@@ -38,7 +37,6 @@ export const messages = {
     },
     pages: {
       about: { title: "About Us" },
-      services: { title: "Our services" },
       activities: { title: "Programs" },
       blog: { title: "News and stories" },
       jobs: { title: "Jobs" },
@@ -98,7 +96,6 @@ export const messages = {
       projects: "پروژه‌ها", ongoingProjects: "پروژه‌های جاری", completedProjects: "پروژه‌های تکمیل‌شده",
       home: "خانه",
       about: "درباره ما",
-      services: "خدمات",
       activities: "برنامه‌ها",
       blog: "رسانه",
       jobs: "فرصت‌های کاری",
@@ -112,8 +109,8 @@ export const messages = {
       title: "ساختن جوامع نیرومندتر و عادلانه‌تر در سرتاسر افغانستان.",
       description:
         "MHCO یک نهاد غیرانتفاعی است که آموزش، حقوق بشر، خدمات اجتماعی، حقوق زنان، حمایت از کودکان، صحت و حاکمیت غذایی را پیش می‌برد و در کنار جوامع برای آینده‌ای امن‌تر و تاب‌آورتر کار می‌کند.",
-      primaryAction: "کار ما را ببینید",
-      secondaryAction: "با ما در تماس شوید",
+      primaryAction: "برنامه‌های ما",
+      secondaryAction: "تماس با ما",
     },
     aboutSection: {
       eyebrow: "درباره ما",
@@ -124,7 +121,6 @@ export const messages = {
     },
     pages: {
       about: { title: "درباره ما" },
-      services: { title: "خدمات ما" },
       activities: { title: "برنامه‌ها" },
       blog: { title: "خبرها و داستان‌ها" },
       jobs: { title: "فرصت‌های کاری" },
@@ -185,7 +181,6 @@ export const messages = {
       projects: "پروژې", ongoingProjects: "روانې پروژې", completedProjects: "بشپړې شوې پروژې",
       home: "کور",
       about: "زموږ په اړه",
-      services: "خدمتونه",
       activities: "پروګرامونه",
       blog: "رسنۍ",
       jobs: "د کار فرصتونه",
@@ -199,8 +194,8 @@ export const messages = {
       title: "په ټول افغانستان کې د پیاوړو او عادلانه ټولنو جوړول.",
       description:
         "MHCO یوه غیرانتفاعي اداره ده چې زده کړه، بشري حقونه، ټولنیز خدمتونه، د ښځو حقونه، د ماشومانو ساتنه، روغتیا او د خوړو حاکمیت پیاوړی کوي او له ټولنو سره د خوندي او پیاوړي راتلونکي لپاره کار کوي.",
-      primaryAction: "زموږ کار وګورئ",
-      secondaryAction: "له موږ سره اړیکه ونیسئ",
+      primaryAction: "زموږ پروګرامونه",
+      secondaryAction: "له موږ سره اړیکه",
     },
     aboutSection: {
       eyebrow: "زموږ په اړه",
@@ -211,7 +206,6 @@ export const messages = {
     },
     pages: {
       about: { title: "زموږ په اړه" },
-      services: { title: "زموږ خدمتونه" },
       activities: { title: "پروګرامونه" },
       blog: { title: "خبرونه او کیسې" },
       jobs: { title: "د کار فرصتونه" },

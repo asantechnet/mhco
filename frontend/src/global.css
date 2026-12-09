@@ -99,10 +99,10 @@
 }
 
 :root {
-  --brand-primary: #0e2366;
-  --brand-secondary: #6688ee;
-  --brand-primary-hover: #0a1a50;
-  --brand-secondary-hover: #5579e8;
+  --brand-primary: #2855a1;
+  --brand-secondary: #00a0e3;
+  --brand-primary-hover: #204481;
+  --brand-secondary-hover: #008dc8;
   --brand-primary-shadow-035: color-mix(in srgb, var(--brand-primary) 3.5%, transparent);
   --brand-primary-shadow-08: color-mix(in srgb, var(--brand-primary) 8%, transparent);
   --brand-primary-shadow-09: color-mix(in srgb, var(--brand-primary) 9%, transparent);

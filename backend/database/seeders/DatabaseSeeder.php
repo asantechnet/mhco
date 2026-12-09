@@ -14,7 +14,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Intentionally empty: template seeders contain sample prior-client content.
-        // MHCO content must be added only after it is approved by the client.
+        $this->call(MhcoProgramSeeder::class);
+        $this->call(MhcoBlogSeeder::class);
+        $this->call(MhcoProjectSeeder::class);
+        $this->call(MhcoLocalPreviewSeeder::class);
     }
 }

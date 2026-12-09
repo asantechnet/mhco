@@ -5,8 +5,8 @@ export const overviewMessages = {
     chartSummary: "{blogCount} media posts and {activityCount} programs published in these six months.",
     attentionDescription: "Items needing your review.",
     draftContent: "Draft to review", jobDeadline: "Closing within seven days", missingTranslation: "Optional translation missing",
-    languages: { fa: "Dari", ps: "Pashto" }, types: { blog: "Media post", job: "Job", project: "Project", service: "Service" },
-    noAttention: "No items need attention.", recentDescription: "Recently updated media posts, jobs, projects and services.", noRecent: "No content yet.",
+    languages: { fa: "Dari", ps: "Pashto" }, types: { blog: "Media post", job: "Job", project: "Project" },
+    noAttention: "No items need attention.", recentDescription: "Recently updated media posts, jobs, and projects.", noRecent: "No content yet.",
     errorDescription: "The overview could not be loaded. Please try again.", retry: "Try again",
   },
   fa: {
@@ -15,8 +15,8 @@ export const overviewMessages = {
     chartSummary: "در این شش ماه {count} نوشتهٔ رسانه منتشر شده است. داده‌های فعالیت‌ها در دسترس نیست.",
     attentionDescription: "موارد نیازمند بررسی شما.",
     draftContent: "پیش‌نویس برای بررسی", jobDeadline: "مهلت تا هفت روز", missingTranslation: "ترجمهٔ اختیاری موجود نیست",
-    languages: { fa: "دری", ps: "پشتو" }, types: { blog: "نوشتهٔ رسانه", job: "فرصت کاری", project: "پروژه", service: "خدمت" },
-    noAttention: "موردی نیاز به توجه ندارد.", recentDescription: "نوشته‌ها، فرصت‌های کاری، پروژه‌ها و خدماتی که اخیراً به‌روز شده‌اند.", noRecent: "هنوز محتوایی موجود نیست.",
+    languages: { fa: "دری", ps: "پشتو" }, types: { blog: "نوشتهٔ رسانه", job: "فرصت کاری", project: "پروژه" },
+    noAttention: "موردی نیاز به توجه ندارد.", recentDescription: "نوشته‌ها، فرصت‌های کاری و پروژه‌هایی که اخیراً به‌روز شده‌اند.", noRecent: "هنوز محتوایی موجود نیست.",
     errorDescription: "نمای کلی بارگذاری نشد. لطفاً دوباره تلاش کنید.", retry: "تلاش دوباره",
   },
   ps: {
@@ -25,8 +25,8 @@ export const overviewMessages = {
     chartSummary: "په دغو شپږو میاشتو کې {count} د رسنۍ لیکنې خپرې شوې. د فعالیتونو معلومات نشته.",
     attentionDescription: "هغه توکي چې بیاکتنې ته اړتیا لري.",
     draftContent: "د بیاکتنې لپاره مسوده", jobDeadline: "تر اوو ورځو پورې تړل کېږي", missingTranslation: "اختیاري ژباړه نشته",
-    languages: { fa: "دري", ps: "پښتو" }, types: { blog: "د رسنۍ لیکنه", job: "دنده", project: "پروژه", service: "خدمت" },
-    noAttention: "د پاملرنې وړ توکي نشته.", recentDescription: "په دې وروستیو کې تازه شوې لیکنې، دندې، پروژې او خدمتونه.", noRecent: "تر اوسه منځپانګه نشته.",
+    languages: { fa: "دري", ps: "پښتو" }, types: { blog: "د رسنۍ لیکنه", job: "دنده", project: "پروژه" },
+    noAttention: "د پاملرنې وړ توکي نشته.", recentDescription: "په دې وروستیو کې تازه شوې لیکنې، دندې او پروژې.", noRecent: "تر اوسه منځپانګه نشته.",
     errorDescription: "عمومي کتنه پورته نه شوه. بیا هڅه وکړئ.", retry: "بیا هڅه وکړئ",
   },
 };

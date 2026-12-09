@@ -6,7 +6,7 @@ import { localeMetadata, supportedLocales } from "../../../config/site";
 import { localizedPath } from "../../../lib/localizedPath";
 import Button from "../../ui/Button";
 
-export default function LanguageSwitcher({ compact = false, locale, slug, onNavigate, light = false }) {
+export default function LanguageSwitcher({ compact = false, locale, slug, onNavigate }) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
@@ -28,14 +28,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
     };
   }, []);
 
-  const currentLanguage = {
-    code: locale,
-    flag: localeMetadata[locale].flag,
-  };
-  const triggerColor = light
-    ? "border-brand-primary/15 bg-white text-ink hover:border-brand-secondary hover:bg-brand-secondary/5"
-    : "border-white/30 bg-transparent text-white hover:border-white hover:bg-white/10";
-
+  const currentLanguage = localeMetadata[locale];
   return (
     <div ref={menuRef} className="relative">
       <Button
@@ -43,23 +36,26 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
         aria-haspopup="menu"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className={`flex min-h-11 items-center gap-1.5 rounded-md border px-2 text-sm font-bold transition lg:min-h-10 lg:gap-2 lg:px-2.5 ${compact ? "lg:text-sm" : "lg:text-base"} ${triggerColor}`}
+        className="flex items-center gap-1 rounded-full p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
         size="none"
         variant="unstyled"
       >
-        <ReactCountryFlag
-          countryCode={currentLanguage.flag}
-          svg
-          aria-label=""
-          className="size-6 rounded-full object-cover lg:size-5"
-        />
-        <ChevronDown className={`size-3.5 transition-transform lg:size-4 ${isOpen ? "rotate-180" : ""}`} />
+        <span className={`block shrink-0 overflow-hidden rounded-full ${compact ? "size-8" : "size-9 lg:size-8"}`}>
+          <ReactCountryFlag
+            countryCode={currentLanguage.flag}
+            svg
+            aria-label=""
+            className="block size-full object-cover"
+            style={{ height: "100%", width: "100%" }}
+          />
+        </span>
+        <ChevronDown aria-hidden="true" className={`size-3.5 text-ink transition-transform duration-200 ease-out ${isOpen ? "rotate-180" : "rotate-0"}`} />
       </Button>
 
       <div
         role="menu"
         aria-label={t("languageMenu")}
-        className={`ui-popover absolute end-0 top-[calc(100%+0.65rem)] z-50 w-48 rounded-lg border border-border bg-white p-1.5 shadow-card ${
+        className={`ui-popover absolute end-0 top-[calc(100%+0.65rem)] z-50 w-52 overflow-hidden rounded-md border border-brand-primary/10 bg-white p-1.5 shadow-[0_1.25rem_2.75rem_rgba(19,48,102,0.18)] ${
           isOpen ? "ui-popover--open" : "ui-popover--closed"
         }`}
       >
@@ -74,7 +70,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
                 setIsOpen(false);
                 onNavigate(localizedPath(language, slug));
               }}
-              className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-start text-sm font-semibold transition ${
+                className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-start text-sm font-bold transition ${
                 isCurrent
                   ? "bg-brand-primary text-white"
                   : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"
@@ -88,7 +84,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
                 aria-label=""
                 className="size-4 rounded-full object-cover lg:size-[1.125rem]"
               />
-              <span>{t(`languages.${language}`)}</span>
+              <span className="flex-1">{t(`languages.${language}`)}</span>
             </Button>
           );
         })}

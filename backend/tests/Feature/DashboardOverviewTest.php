@@ -7,7 +7,6 @@ use App\Models\MediaItem;
 use App\Models\Program;
 use App\Models\ProgramCategory;
 use App\Models\Project;
-use App\Models\Service;
 use App\Models\User;
 use App\Models\Vacancy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -48,8 +47,6 @@ class DashboardOverviewTest extends TestCase
         $programDraft->translations()->create(['locale' => 'en', 'title' => 'Draft program']);
         $project = Project::create(['reference' => 'P1', 'start_date' => '2026-01-01', 'end_date' => '2026-12-31', 'project_status' => 'ongoing', 'publication_status' => 'draft']);
         $project->translations()->create(['locale' => 'en', 'title' => 'Draft project', 'donor' => 'Donor']);
-        $service = Service::create(['icon' => 'Heart']);
-        $service->translations()->create(['locale' => 'en', 'title' => 'Service', 'description' => 'Description']);
         foreach (['2026-12-05', '2026-12-06', '2026-12-13', '2026-12-14'] as $i => $date) {
             $job = Vacancy::create(['slug' => 'job-'.$i, 'status' => 'published', 'closing_date' => $date]);
             $job->translations()->create(['locale' => 'en', 'title' => 'Job '.$i, 'summary' => 'Summary', 'description' => ['type' => 'doc'], 'department' => 'Team', 'employment_type' => 'Full time', 'location' => 'Kabul']);
@@ -66,7 +63,6 @@ class DashboardOverviewTest extends TestCase
         $attention = collect($response->json('data.attention'));
         $this->assertSame(4, $attention->where('kind', 'draftContent')->count());
         $this->assertSame(['2026-12-06', '2026-12-13'], $attention->where('kind', 'jobDeadline')->pluck('deadline')->values()->all());
-        $this->assertTrue($attention->contains(fn ($item) => $item['id'] === 'service-'.$service->id && $item['kind'] === 'missingTranslation' && $item['missing'] === ['fa', 'ps']));
         $this->assertTrue($attention->contains(fn ($item) => $item['id'] === 'blog-'.$draft->id && $item['path'] === 'blog/'.$draft->id.'/edit'));
         $this->getJson('/api/dashboard/overview?locale=fa')->assertOk()->assertJsonPath('data.summaries.2.value', 1);
         $this->getJson('/api/dashboard/overview?locale=ps')->assertOk()->assertJsonPath('data.summaries.2.value', 0);

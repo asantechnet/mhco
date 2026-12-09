@@ -1,6 +1,7 @@
 import FooterSettingsProvider from "./content/FooterSettingsProvider";
 import FooterSettingsPage from "./dashboard/pages/FooterSettingsPage";
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { UnsavedChangesProvider } from "./dashboard/components/editor/UnsavedChangesProvider";
 import { Toaster } from "sonner";
 import "./i18n";
@@ -9,7 +10,6 @@ import AboutSection from "./components/home/AboutSection";
 import ActivitiesCarousel from "./components/home/ActivitiesCarousel";
 import BlogsCarousel from "./components/home/BlogsCarousel";
 import CommunityBanner from "./components/home/CommunityBanner";
-import ServicesSection from "./components/services/ServicesSection";
 import Testimonial from "./components/testimonial/Testimonial";
 import Breadcrumb from "./components/layout/Breadcrumb";
 import Hero from "./components/home/Hero";
@@ -39,8 +39,6 @@ import BlogEditorPage from "./dashboard/pages/BlogEditorPage";
 import ProjectListPage from "./dashboard/pages/ProjectListPage";
 import ProjectEditorPage from "./dashboard/pages/ProjectEditorPage";
 import ProjectsPage from "./pages/ProjectsPage";
-import ServiceListPage from "./dashboard/pages/ServiceListPage";
-import ServiceEditorPage from "./dashboard/pages/ServiceEditorPage";
 import JobListPage from "./dashboard/pages/JobListPage";
 import JobEditorPage from "./dashboard/pages/JobEditorPage";
 import ProgramListPage from "./dashboard/pages/ProgramListPage";
@@ -62,6 +60,10 @@ function LocalizedSite() {
   const { locale, slug, page, activitySlug, activityCategorySlug, blogSlug, jobSlug, dashboardPath } =
     parseLocalizedPath(pathname);
   const authRoute = getAuthRoute(dashboardPath);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  }, [pathname]);
 
   if (authRoute) {
     const authPage = <AuthPages locale={locale} route={authRoute} />;
@@ -124,12 +126,6 @@ function LocalizedSite() {
             <ProjectEditorPage locale={locale} />
           ) : /^projects\/\d+\/edit$/.test(dashboardPath) ? (
             <ProjectEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
-          ) : dashboardPath === "services" ? (
-            <ServiceListPage locale={locale} />
-          ) : dashboardPath === "services/new" ? (
-            <ServiceEditorPage locale={locale} />
-          ) : /^services\/\d+\/edit$/.test(dashboardPath) ? (
-            <ServiceEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
           ) : dashboardPath === "blog/new" ? (
             <BlogEditorPage locale={locale} />
           ) : /^blog\/\d+\/edit$/.test(dashboardPath) ? (
@@ -162,7 +158,6 @@ function LocalizedSite() {
         <main>
           <Hero locale={locale} />
           <AboutSection locale={locale} />
-          <ServicesSection key={`services:${locale}`} locale={locale} />
           <Testimonial locale={locale} />
           <ActivitiesCarousel locale={locale} />
           <CommunityBanner locale={locale} />

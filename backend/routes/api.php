@@ -22,7 +22,6 @@ use App\Http\Controllers\Api\PublicBlogController;
 use App\Http\Controllers\Api\PublicProgramController;
 use App\Http\Controllers\Api\PublicVacancyController;
 use App\Http\Controllers\Api\SectionSettingsController;
-use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\VacancyController;
 use App\Http\Controllers\Api\WebsiteOptionsController;
 use Illuminate\Support\Facades\Route;
@@ -55,7 +54,6 @@ Route::get('/public/blog-posts', [PublicBlogController::class, 'index']);
 Route::get('/public/projects', [ProjectController::class, 'publicIndex']);
 Route::get('/public/programs', [PublicProgramController::class, 'index']);
 Route::get('/public/program-categories', [PublicProgramController::class, 'categories']);
-Route::get('/public/services', [ServiceController::class, 'publicIndex']);
 Route::get('/public/vacancies', [PublicVacancyController::class, 'index']);
 Route::get('/public/vacancies/{slug}', [PublicVacancyController::class, 'show']);
 Route::get('/public/blog-posts/{slug}', [PublicBlogController::class, 'show']);
@@ -80,7 +78,6 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::apiResource('program-categories', ProgramCategoryController::class)
         ->parameters(['program-categories' => 'programCategory'])
         ->only(['index', 'store', 'update', 'destroy']);
-    Route::apiResource('services', ServiceController::class);
     Route::apiResource('vacancies', VacancyController::class);
     Route::apiResource('blog-posts', BlogPostController::class)->parameters(['blog-posts' => 'blogPost']);
     Route::apiResource('blog-categories', BlogCategoryController::class)->parameters(['blog-categories' => 'blogCategory'])->only(['index', 'store', 'update', 'destroy']);

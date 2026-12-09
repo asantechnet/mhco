@@ -36,12 +36,12 @@ export default function NavigationDropdown({ item, locale, slug, mobile = false,
         inert={!open}
         className={mobile
           ? `grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`
-          : `absolute start-0 top-full z-50 w-64 pt-3 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+          : `absolute start-0 top-full z-50 w-72 pt-3 transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
       >
         <div className={mobile
           ? "min-h-0 overflow-hidden"
-          : "overflow-hidden rounded-lg border border-brand-primary/10 bg-white p-2 text-ink shadow-[0_18px_45px_rgba(7,22,55,0.18)]"}>
-          <div className={mobile ? "ms-4 my-2 space-y-1 border-s-2 border-brand-secondary/30 ps-3" : "space-y-1"}>
+          : "overflow-hidden rounded-md border border-brand-primary/10 bg-white p-2 text-ink shadow-[0_1.25rem_2.75rem_rgba(19,48,102,0.18)]"}>
+          <div className={mobile ? "ms-3 my-2 space-y-1 border-s-2 border-brand-secondary/30 ps-3" : "space-y-1"}>
             {item.children.map((child) => (
               <Link
                 key={child.key}

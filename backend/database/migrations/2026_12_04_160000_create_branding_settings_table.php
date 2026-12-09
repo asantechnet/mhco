@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('branding_settings', function (Blueprint $table): void {
             $table->id();
             $table->string('site_key')->default('site')->unique();
-            $table->string('primary_color', 7)->default('#0e2366');
-            $table->string('secondary_color', 7)->default('#6688ee');
+            $table->string('primary_color', 7)->default('#2855a1');
+            $table->string('secondary_color', 7)->default('#00a0e3');
             $table->string('dark_logo_path')->nullable();
             $table->string('white_logo_path')->nullable();
             $table->string('favicon_path')->nullable();

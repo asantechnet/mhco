@@ -66,7 +66,7 @@ function ColorField({ error, label, messages, name, register, setValue, value })
             id={inputId}
             inputMode="text"
             maxLength={7}
-            placeholder="#0e2366"
+            placeholder="#2855a1"
             spellCheck="false"
             {...register(name)}
           />

@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { useBranding } from "../../branding/brandingContext";
-import { assetUrl } from "../../config/site";
-
-const defaultLogoPaths = {
-  default: "media/logo.png",
-  inverse: "media/logo-white.png",
-};
+import { defaultBranding } from "../../branding/brandingDefaults";
 
 /**
  * Presentation-only logo that reads an already-loaded shared branding value.
@@ -20,7 +15,9 @@ export default function MhcoLogo({
 }) {
   const { branding } = useBranding();
   const [failedSources, setFailedSources] = useState([]);
-  const fallbackSource = assetUrl(defaultLogoPaths[variant] ?? defaultLogoPaths.default);
+  const fallbackSource = variant === "inverse"
+    ? defaultBranding.whiteLogoUrl
+    : defaultBranding.darkLogoUrl;
   const brandingSource = variant === "inverse"
     ? branding.whiteLogoUrl
     : branding.darkLogoUrl;

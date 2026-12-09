@@ -31,7 +31,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
     return () => { active = false; };
   }, [locale, items, attempt]);
   const blogs = items ?? result.items;
-  const sectionTitle = title ?? content.title;
+  const sectionTitle = title ?? content.latest;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

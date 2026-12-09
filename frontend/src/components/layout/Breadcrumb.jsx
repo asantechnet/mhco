@@ -26,7 +26,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory, 
   return (
     <section
       aria-labelledby="breadcrumb-title"
-      className="relative isolate mt-[4.75rem] flex min-h-40 items-center overflow-hidden px-5 py-7 sm:min-h-44 sm:px-8 sm:py-8 lg:mt-[5.5rem] lg:min-h-[15rem] lg:py-9"
+      className="relative isolate flex min-h-40 items-center overflow-hidden px-5 py-7 sm:min-h-44 sm:px-8 sm:py-8 lg:min-h-[15rem] lg:py-9"
     >
       <img
         src={websiteOptions.breadcrumbBackgroundUrl}
@@ -34,13 +34,16 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory, 
         aria-hidden="true"
         className="absolute inset-0 -z-20 size-full object-cover object-center"
       />
-      <div className="absolute inset-0 -z-10 bg-[#071637]/75" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#071637]/95 via-brand-primary/88 to-[#071637]/75" />
+      <div aria-hidden="true" className="absolute -start-16 top-1/2 -z-10 size-52 -translate-y-1/2 rounded-full border border-white/20 bg-white/5 blur-[1px] sm:-start-10 sm:size-64" />
+      <div aria-hidden="true" className="absolute -end-10 -top-16 -z-10 size-44 rounded-full border border-white/15 bg-brand-secondary/20 sm:size-60" />
       <div className="mx-auto w-full max-w-7xl text-center text-white">
-        <h1 id="breadcrumb-title" className="font-heading text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
-          {pageTitle}
-        </h1>
-        <nav aria-label="Breadcrumb" className="mt-2.5 flex justify-center sm:mt-3">
-          <ol className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-white/80 sm:text-base">
+        <div className="inline-flex max-w-full flex-col items-center rounded-2xl border border-white/15 bg-white/10 px-5 py-4 shadow-2xl shadow-black/10 backdrop-blur-sm sm:px-8 sm:py-5">
+          <h1 id="breadcrumb-title" className="font-heading text-lg font-extrabold tracking-tight sm:text-xl md:text-2xl lg:text-3xl">
+            {pageTitle}
+          </h1>
+          <nav aria-label="Breadcrumb" className="mt-2.5 flex justify-center sm:mt-3">
+            <ol className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-white/80 sm:text-sm">
             <li>
               <Link to={homePath} className="inline-flex items-center gap-1.5 transition hover:text-white">
                 <Home className="size-4" aria-hidden="true" />
@@ -53,8 +56,9 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory, 
               <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
               <span className="text-white">{breadcrumbTitle}</span>
             </li>
-          </ol>
-        </nav>
+            </ol>
+          </nav>
+        </div>
       </div>
     </section>
   );

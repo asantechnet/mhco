@@ -1,15 +1,19 @@
-import defaultFaviconUrl from "../favicon.png";
-import { assetUrl } from "../config/site";
+export const DEFAULT_PRIMARY_COLOR = "#2855a1";
+export const DEFAULT_SECONDARY_COLOR = "#00a0e3";
 
-export const DEFAULT_PRIMARY_COLOR = "#0e2366";
-export const DEFAULT_SECONDARY_COLOR = "#6688ee";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api";
+const backendBaseUrl = configuredApiBaseUrl.replace(/\/api\/?$/, "");
+const uploadedMediaUrl = (filename) => `${backendBaseUrl}/storage/media/${filename}`;
+
+const darkLogoUrl = uploadedMediaUrl("8b90f084-bb1b-4f4c-b5b6-628e91bf9792.png");
+const faviconUrl = uploadedMediaUrl("c7d5600c-bca3-4584-8571-5fa3d3cbf827.png");
 
 export const defaultBranding = Object.freeze({
   primaryColor: DEFAULT_PRIMARY_COLOR,
   secondaryColor: DEFAULT_SECONDARY_COLOR,
-  darkLogoUrl: assetUrl("media/logo.png"),
-  whiteLogoUrl: assetUrl("media/logo-white.png"),
-  faviconUrl: defaultFaviconUrl,
+  darkLogoUrl,
+  whiteLogoUrl: darkLogoUrl,
+  faviconUrl,
   hasDarkLogo: false,
   hasWhiteLogo: false,
   hasFavicon: false,

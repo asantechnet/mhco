@@ -11,7 +11,7 @@
             <td style="padding:32px 16px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #dce3f0;border-radius:12px;overflow:hidden;">
                     <tr>
-                        <td style="padding:28px 32px;background:#0e2366;color:#ffffff;text-align:{{ $direction === 'rtl' ? 'right' : 'left' }};">
+                        <td style="padding:28px 32px;background:#2855a1;color:#ffffff;text-align:{{ $direction === 'rtl' ? 'right' : 'left' }};">
                             <h1 style="margin:8px 0 0;font-size:24px;line-height:1.35;font-weight:700;">{{ $copy['title'] }}</h1>
                         </td>
                     </tr>
@@ -31,7 +31,7 @@
 
                                 <p style="margin:0 0 8px;font-size:13px;color:#566078;">{{ $copy['raw_link'] }}</p>
                                 <p style="margin:0 0 24px;word-break:break-all;">
-                                    <a href="{{ $resetUrl }}" style="color:#0e2366;text-decoration:underline;">{{ $resetUrl }}</a>
+                                    <a href="{{ $resetUrl }}" style="color:#2855a1;text-decoration:underline;">{{ $resetUrl }}</a>
                                 </p>
                             @else
                                 <p style="margin:0 0 24px;padding:14px 16px;border:1px solid #dce3f0;background:#f7f9fd;color:#3f4962;">{{ $copy['fallback'] }}</p>

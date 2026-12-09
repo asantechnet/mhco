@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\Program;
 use App\Models\Project;
-use App\Models\Service;
 use App\Models\Vacancy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -35,7 +34,6 @@ class DashboardOverviewController extends Controller
             ['model' => Program::class, 'type' => 'activity', 'path' => 'activities', 'status' => 'status'],
             ['model' => Vacancy::class, 'type' => 'job', 'path' => 'jobs', 'status' => 'status'],
             ['model' => Project::class, 'type' => 'project', 'path' => 'projects', 'status' => 'publication_status'],
-            ['model' => Service::class, 'type' => 'service', 'path' => 'services', 'status' => null],
         ];
         $drafts = 0;
         $attention = collect();

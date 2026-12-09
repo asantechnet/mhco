@@ -18,9 +18,8 @@ export default function PublicLayout({ locale, slug, children, hideChrome = fals
   }, [i18n, locale]);
 
   useEffect(() => {
-    if (hash === "#services" && !slug) document.getElementById("services")?.scrollIntoView();
-    else if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [locale, slug, hash]);
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [locale, hash]);
 
   return (
     <div className={`locale-${locale} min-h-screen bg-surface`} dir={localeMetadata[locale].direction}>

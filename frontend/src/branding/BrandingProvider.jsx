@@ -33,13 +33,13 @@ function applyBranding(branding) {
   root.style.setProperty(
     "--brand-primary-hover",
     branding.primaryColor === DEFAULT_PRIMARY_COLOR
-      ? "#0a1a50"
+      ? "#204481"
       : mixWithBlack(branding.primaryColor, 0.2),
   );
   root.style.setProperty(
     "--brand-secondary-hover",
     branding.secondaryColor === DEFAULT_SECONDARY_COLOR
-      ? "#5579e8"
+      ? "#008dc8"
       : mixWithBlack(branding.secondaryColor, 0.12),
   );
 }

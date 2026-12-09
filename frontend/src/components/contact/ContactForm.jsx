@@ -9,6 +9,7 @@ import DropdownSelect from "../ui/DropdownSelect";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
 import { phoneDigits, useFooterSettings } from "../../content/footerSettingsContext";
+import Skeleton from "../ui/Skeleton";
 
 
 export default function ContactForm() {
@@ -50,34 +51,36 @@ export default function ContactForm() {
 
 
   return (
-    <section className="bg-surface-muted px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-7xl rounded-lg bg-[#edf2ff] p-4 sm:p-6 lg:p-12">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="relative min-h-80 overflow-hidden rounded-lg border border-brand-primary/10 bg-brand-primary shadow-card lg:col-span-5 lg:min-h-full">
+    <section className="relative overflow-hidden bg-surface-muted px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <div aria-hidden="true" className="absolute -start-28 top-12 size-72 rounded-full bg-brand-secondary/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute -end-28 bottom-0 size-72 rounded-full bg-brand-primary/10 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid overflow-hidden rounded-[2rem] border border-border bg-white shadow-xl shadow-brand-primary/10 lg:grid-cols-12">
+          <div className="relative min-h-80 bg-brand-primary lg:col-span-5 lg:min-h-full">
             <img src={websiteOptions.contactUsImageUrl} alt={t("contact.imageAlt")} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/80 via-brand-primary/10 to-transparent" />
-            <div className="absolute bottom-4 start-4 end-4 rounded-lg border border-white/50 bg-white/90 p-4 shadow-sm backdrop-blur-md">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#071637] via-brand-primary/35 to-transparent" />
+            <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/25 bg-white/10 p-4 text-white shadow-lg backdrop-blur-md sm:inset-x-7 sm:bottom-7 sm:p-5">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-secondary text-white"><MessageCircle className="size-5" aria-hidden="true" /></span>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-secondary text-white shadow-lg shadow-brand-secondary/30"><MessageCircle className="size-5" aria-hidden="true" /></span>
                 <div>
-                  <h3 className="font-heading text-sm font-bold text-ink">{t("contact.imageCalloutTitle")}</h3>
-                  <p className="mt-0.5 text-xs leading-5 text-muted">{t("contact.imageCalloutText")}</p>
+                  <h3 className="font-heading text-sm font-bold">{t("contact.imageCalloutTitle")}</h3>
+                  <p className="mt-0.5 text-xs leading-5 text-white/80">{t("contact.imageCalloutText")}</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-lg border border-brand-primary/10 bg-white p-6 shadow-card sm:p-8 lg:col-span-7 lg:p-10">
-            <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
+          <div className="bg-[#f4f7ff] p-4 sm:p-6 lg:col-span-7 lg:p-8">
+            <form className="space-y-6 rounded-[1.5rem] border border-brand-primary/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label={t("contact.fullName")} required error={errors.fullName?.message}>
-                  <Input autoComplete="name" error={Boolean(errors.fullName)} placeholder={t("contact.fullNamePlaceholder")} {...register("fullName", { required: t("contact.nameError") })} />
+                  <Input autoComplete="name" error={Boolean(errors.fullName)} {...register("fullName", { required: t("contact.nameError") })} />
                 </Field>
                 <Field label={t("contact.phone")} required error={errors.phone?.message}>
-                  <Input type="tel" autoComplete="tel" dir="ltr" error={Boolean(errors.phone)} placeholder="+93 79 433 0304" {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
+                  <Input type="tel" autoComplete="tel" dir="ltr" error={Boolean(errors.phone)} {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
                 </Field>
                 <Field label={t("contact.email")} required error={errors.email?.message}>
-                  <Input type="email" autoComplete="email" dir="ltr" error={Boolean(errors.email)} placeholder="name@example.com" {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />
+                  <Input type="email" autoComplete="email" dir="ltr" error={Boolean(errors.email)} {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />
                 </Field>
                 <Controller
                   name="subject"
@@ -98,11 +101,11 @@ export default function ContactForm() {
                 />
               </div>
               <Field label={<>{t("contact.message")}<span className="ms-1 font-normal text-muted">({t("contact.optional")})</span></>} error={errors.message?.message}>
-                <Textarea rows="5" error={Boolean(errors.message)} placeholder={t("contact.messagePlaceholder")} {...register("message")} />
+                <Textarea rows="5" error={Boolean(errors.message)} {...register("message")} />
               </Field>
               <div className="pt-1">
-                <Button disabled={status !== "ready" || !whatsappNumber} type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto sm:px-7">
-                  <span>{t("contact.submit")}</span><Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                <Button disabled={status !== "ready" || !whatsappNumber} type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:-translate-y-0.5 hover:bg-brand-secondary focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-55">
+                  {status === "loading" ? <Skeleton className="h-4 w-28 bg-white/35" /> : <><span>{t("contact.submit")}</span><Send className="size-4 rtl:-scale-x-100" aria-hidden="true" /></>}
                 </Button>
               </div>
               {status === "error" && <p role="alert" className="text-sm text-red-700">{i18n.resolvedLanguage === "fa" ? "شماره تماس بارگذاری نشد." : i18n.resolvedLanguage === "ps" ? "د اړیکې شمېره پورته نه شوه." : "The contact number could not be loaded."} <button type="button" className="underline focus-visible:outline" onClick={() => void refresh()}>{i18n.resolvedLanguage === "fa" ? "تلاش دوباره" : i18n.resolvedLanguage === "ps" ? "بیا هڅه" : "Retry"}</button></p>}

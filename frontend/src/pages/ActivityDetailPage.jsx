@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Search, Tag } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin, Tag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ActivityDetailSkeleton } from "../components/activities/ActivityLoading";
@@ -42,21 +42,22 @@ export default function ActivityDetailPage({ slug, locale, page: routePage }) {
 
   return <>
     <Breadcrumb detailCategory={content.category} detailTitle={content.title} locale={locale} page={routePage} />
-    <main className="bg-white px-5 pb-24 pt-12 sm:px-8 sm:pt-16 md:pb-[5.25rem] lg:pb-22 lg:pt-20">
+    <main className="bg-surface-muted px-5 pb-24 pt-8 sm:px-8 sm:pt-12 md:pb-[5.25rem] lg:pb-22">
       <div className="mx-auto max-w-7xl">
-        <div>
-          <img alt="" className="aspect-[16/8] w-full rounded-lg object-cover sm:aspect-[16/7]" src={program.image} />
-          <dl className="mt-4 flex flex-wrap items-center gap-2.5 text-xs font-bold text-brand-primary sm:text-sm">
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-brand-secondary/12 px-3 py-2"><dt className="sr-only">{page.category}</dt><Tag aria-hidden="true" className="size-4 text-brand-secondary" /><dd>{content.category}</dd></div>
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-brand-primary/8 px-3 py-2"><dt className="sr-only">{page.date}</dt><CalendarDays aria-hidden="true" className="size-4 text-brand-secondary" /><dd>{formatActivityDate(program.date, locale)}</dd></div>
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-brand-secondary/12 px-3 py-2"><dt className="sr-only">{page.location}</dt><MapPin aria-hidden="true" className="size-4 text-brand-secondary" /><dd>{content.location}</dd></div>
-          </dl>
-        </div>
-        <div className="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-          <article><h2 className="font-heading text-h2 font-extrabold leading-[1.18] tracking-tight text-brand-primary">{content.title}</h2><section className="mt-6 text-justify text-body-lg leading-8 text-muted"><BlogBody document={content.description} /></section></article>
-          <aside className="space-y-8 lg:sticky lg:top-28">
-            <form className="rounded-lg border border-border bg-white p-4 shadow-card" onSubmit={(event) => event.preventDefault()}><label className="sr-only" htmlFor="activity-search">{page.search}</label><div className="relative"><Search aria-hidden="true" className="absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted" /><input className="w-full rounded-md border border-border bg-white py-3 pe-3 ps-10 text-base text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-muted hover:border-transparent hover:ring-2 hover:ring-brand-secondary/15 focus:border-transparent focus:ring-2 focus:ring-brand-secondary/20" id="activity-search" placeholder={page.searchPlaceholder} type="search" /></div></form>
-            {related?.length > 0 && <section className="overflow-hidden rounded-lg border border-border bg-white shadow-card"><h3 className="border-b border-border px-5 py-4 font-heading text-base font-bold text-ink sm:px-6">{page.related}</h3><div className="divide-y divide-border">{related.map((item) => { const relatedContent = item.content[locale]; return <Link className="group flex gap-3 px-5 py-4 transition-colors hover:bg-surface-muted sm:px-6" key={item.id} to={localizedPath(locale, `activities/${item.slug}`)}><img alt="" className="size-16 shrink-0 rounded-md object-cover" src={item.image} /><span className="min-w-0"><span className="block text-xs font-semibold text-muted">{formatActivityDate(item.date, locale)}</span><span className="mt-1 line-clamp-2 text-sm font-bold leading-6 text-ink transition-colors group-hover:text-brand-primary">{relatedContent.title}</span></span></Link>; })}</div></section>}
+        <section className="overflow-hidden rounded-3xl bg-brand-primary shadow-[0_1.5rem_4rem_var(--brand-primary-shadow-16)]">
+          <div className="grid lg:grid-cols-[1.05fr_.95fr]">
+            <div className="flex flex-col justify-center px-6 py-9 text-white sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-extrabold tracking-wide text-white/90"><Tag aria-hidden="true" className="size-3.5 text-brand-secondary" />{content.category}</span>
+              <h1 className="mt-5 max-w-xl font-heading text-xl font-extrabold leading-tight tracking-tight sm:text-2xl lg:text-3xl">{content.title}</h1>
+              <dl className="mt-8 grid gap-3 text-sm text-white/85 sm:grid-cols-2"><div className="flex items-center gap-2"><CalendarDays aria-hidden="true" className="size-4 shrink-0 text-brand-secondary" /><dt className="sr-only">{page.date}</dt><dd>{formatActivityDate(program.date, locale)}</dd></div><div className="flex items-center gap-2"><MapPin aria-hidden="true" className="size-4 shrink-0 text-brand-secondary" /><dt className="sr-only">{page.location}</dt><dd>{content.location}</dd></div></dl>
+            </div>
+            <div className="relative min-h-64 overflow-hidden bg-brand-primary/30 lg:min-h-full"><img alt="" className="absolute inset-0 size-full object-cover" src={program.image} /><div className="absolute inset-0 bg-gradient-to-t from-brand-primary/25 to-transparent lg:bg-gradient-to-r" /></div>
+          </div>
+        </section>
+        <div className="mt-8 grid items-start gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-10">
+          <article className="rounded-2xl border border-border/80 bg-white p-6 shadow-sm sm:p-9 lg:p-10"><section className="text-justify text-body-lg leading-8 text-muted"><BlogBody document={content.description} /></section></article>
+          <aside className="space-y-6 lg:sticky lg:top-28">
+            {related?.length > 0 && <section className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm"><h2 className="px-5 pb-3 pt-5 font-heading text-base font-extrabold text-ink sm:px-6">{page.related}</h2><div className="divide-y divide-border">{related.map((item) => { const relatedContent = item.content[locale]; return <Link className="group flex gap-3 px-5 py-4 transition-colors hover:bg-surface-muted sm:px-6" key={item.id} to={localizedPath(locale, `activities/${item.slug}`)}><img alt="" className="size-16 shrink-0 rounded-md object-cover" src={item.image} /><span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-muted">{relatedContent.category}</span><span className="mt-1 line-clamp-2 text-sm font-extrabold leading-5 text-ink transition-colors group-hover:text-brand-primary">{relatedContent.title}</span></span><ArrowUpRight aria-hidden="true" className="mt-1 size-4 shrink-0 text-brand-secondary opacity-0 transition-opacity group-hover:opacity-100 rtl:rotate-[-90deg]" /></Link>; })}</div></section>}
             {related === null && <p role="alert">{m.error} <Button onClick={() => setAttempt((current) => current + 1)}>{m.retry}</Button></p>}
           </aside>
         </div>

@@ -15,7 +15,6 @@ import {
   Newspaper,
   Palette,
   UserRound,
-  Wrench,
 } from "lucide-react";
 
 export const dashboardNavigation = [
@@ -25,7 +24,6 @@ export const dashboardNavigation = [
   { key: "policies", path: "policies", icon: FileText, group: "about" },
   { key: "reports", path: "reports", icon: ChartColumn, group: "about" },
   { key: "successStory", path: "success-story", icon: BookHeart, group: "about" },
-  { key: "services", path: "services", icon: Wrench, group: "content" },
   { key: "projects", path: "projects", icon: FolderKanban, group: "content" },
   { key: "activities", path: "activities", icon: Megaphone, group: "content" },
   { key: "blog", path: "blog", icon: Newspaper, group: "content" },
@@ -45,7 +43,6 @@ export function getDashboardItem(path = "") {
   if (path.startsWith("projects/")) return dashboardNavigation.find((item) => item.key === "projects");
   if (path.startsWith("activities/")) return dashboardNavigation.find((item) => item.key === "activities");
   if (path.startsWith("blog/")) return dashboardNavigation.find((item) => item.key === "blog");
-  if (path.startsWith("services/")) return dashboardNavigation.find((item) => item.key === "services");
   for (const item of dashboardNavigation) {
     if (item.path === path) return item;
   }
