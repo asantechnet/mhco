@@ -33,7 +33,6 @@ export default function CommunityBanner({ locale, banner = homeBannerContent }) 
             className="size-full object-contain transition duration-700 hover:scale-105"
             loading="lazy"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-primary/25 via-transparent to-transparent" />
         </div>
       </div>
     </section>

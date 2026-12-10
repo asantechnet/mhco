@@ -43,7 +43,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory, 
             {pageTitle}
           </h1>
           <nav aria-label="Breadcrumb" className="mt-2.5 flex justify-center sm:mt-3">
-            <ol className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-white/80 sm:text-sm">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white/80 sm:text-sm">
             <li>
               <Link to={homePath} className="inline-flex items-center gap-1.5 transition hover:text-white">
                 <Home className="size-4" aria-hidden="true" />
