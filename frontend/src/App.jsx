@@ -159,7 +159,7 @@ function LocalizedSite() {
           <Hero locale={locale} />
           <AboutSection locale={locale} />
           <Testimonial locale={locale} />
-          <ActivitiesCarousel locale={locale} />
+          <ActivitiesCarousel key={`activities:${locale}`} locale={locale} />
           <CommunityBanner locale={locale} />
           <BlogsCarousel key={`blogs:${locale}`} locale={locale} />
         </main>
@@ -179,7 +179,7 @@ function LocalizedSite() {
           ) : ["policies", "reports", "successStory"].includes(page.key) ? (
             <InformationPage key={`${locale}:${page.slug}`} locale={locale} page={page.slug} />
           ) : page.key === "activities" ? (
-            <ActivitiesPage locale={locale} categorySlug={activityCategorySlug} />
+            <ActivitiesPage key={`${locale}:${activityCategorySlug ?? "all"}`} locale={locale} categorySlug={activityCategorySlug} />
           ) : page.key === "blog" ? (
             <BlogPage key={locale} locale={locale} />
           ) : page.key === "jobs" ? (

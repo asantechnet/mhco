@@ -9,7 +9,9 @@ export default function ActivityCard({
   label,
   variant = "default",
 }) {
-  const content = activity.content[locale] ?? activity.content.en;
+  // A locale change can render once before the new API response arrives. Keep
+  // the previous locale's card from crashing while that transition completes.
+  const content = activity.content?.[locale] ?? activity.content?.en ?? {};
   const isCarouselCard = variant === "carousel";
 
   return (
