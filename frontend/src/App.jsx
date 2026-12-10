@@ -195,7 +195,11 @@ function LocalizedSite() {
   );
 }
 
-const router = createBrowserRouter([{ path: "*", element: <RouteContent /> }], { basename: import.meta.env.BASE_URL });
+const router = createBrowserRouter([{
+  path: "*",
+  element: <RouteContent />,
+  errorElement: <RouteErrorPage />,
+}], { basename: import.meta.env.BASE_URL });
 
 export default function App() {
   return (
@@ -220,4 +224,14 @@ function RouteContent() {
     <NavigationProgress><AppRoute /></NavigationProgress>
     <Toaster closeButton position="top-right" richColors toastOptions={{ classNames: { toast: "!w-[80vw] !max-w-[80vw] sm:!w-[22rem] sm:!max-w-[22rem]", title: "md:!text-[0.8125rem] lg:!text-sm", description: "md:!text-xs lg:!text-[0.8125rem]" } }} />
   </UnsavedChangesProvider>;
+}
+
+function RouteErrorPage() {
+  return <main className="grid min-h-dvh place-items-center bg-surface-muted px-5 text-center">
+    <div className="max-w-md rounded-2xl border border-border bg-white p-8 shadow-card">
+      <h1 className="font-heading text-2xl font-extrabold text-brand-primary">Something went wrong</h1>
+      <p className="mt-3 leading-7 text-muted">We could not display this page. Please try again.</p>
+      <button className="mt-6 rounded-md bg-brand-primary px-4 py-2 font-bold text-white" onClick={() => window.location.reload()} type="button">Reload page</button>
+    </div>
+  </main>;
 }

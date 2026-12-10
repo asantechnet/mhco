@@ -21,7 +21,8 @@ export default function BlogPostPage({ slug, locale, page: routePage }) {
   if (state.loading) return <><Breadcrumb locale={locale} page={routePage} /><BlogDetailSkeleton label={m.loading} /></>;
   if (state.error) return <><Breadcrumb locale={locale} page={routePage} /><main className="bg-white px-5 py-24 text-center" role={state.error === "error" ? "alert" : "status"}><p>{m[state.error]}</p>{state.error === "error" && <Button className="mt-4" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button>}</main></>;
   const { blog, related } = state;
-  const content = blog.content[locale];
+  const content = blog.content?.[locale] ?? blog.content?.en;
+  if (!content) return <><Breadcrumb locale={locale} page={routePage} /><main className="bg-white px-5 py-24 text-center" role="status"><p>{m.missing}</p></main></>;
   return (
     <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} detailCategory={content.category || undefined} /><main className="bg-white pb-24 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
       <article className="mx-auto max-w-7xl px-5 sm:px-8">

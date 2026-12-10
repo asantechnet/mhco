@@ -4,7 +4,9 @@ import { formatBlogDate } from "../../content/blogsContent";
 import { localizedPath } from "../../lib/localizedPath";
 
 export default function BlogCard({ blog, locale, label, minutesLabel, featured = false, compact = false }) {
-  const content = blog.content[locale];
+  const content = blog.content?.[locale] ?? blog.content?.en;
+
+  if (!content) return null;
 
   return (
     <article className={`group h-full ${featured ? "blog-card-featured" : "blog-card"}`}>

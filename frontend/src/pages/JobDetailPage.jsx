@@ -31,8 +31,10 @@ export default function JobDetailPage({ slug, locale, page: routePage }) {
   if (state.loading) return <><Breadcrumb locale={locale} page={routePage} /><main aria-busy="true" className="bg-surface-muted px-5 py-10 sm:px-8" role="status"><span className="sr-only">{m.loading}</span><div className="mx-auto max-w-7xl"><div className="rounded-3xl bg-brand-primary p-8 sm:p-12"><Skeleton className="h-5 w-28" /><Skeleton className="mt-6 h-12 w-full max-w-2xl" /><Skeleton className="mt-4 h-5 w-full max-w-xl" /></div><div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]"><Skeleton className="h-72 w-full rounded-2xl" /><Skeleton className="h-64 w-full rounded-2xl" /></div></div></main></>;
   if (state.error) return <><Breadcrumb locale={locale} page={routePage} /><main className="bg-white px-5 py-24 text-center" role={state.error === "error" ? "alert" : "status"}><p>{m[state.error]}</p>{state.error === "error" && <Button className="mt-4" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button>}</main></>;
   const job = mapVacancy(state.job, locale);
-  const content = job.content[locale];
+  const content = job.content?.[locale] ?? job.content?.en;
   const related = state.related?.map((item) => mapVacancy(item, locale));
+
+  if (!content) return <><Breadcrumb locale={locale} page={routePage} /><main className="bg-white px-5 py-24 text-center" role="status"><p>{m.missing}</p></main></>;
 
   return (
     <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} /><main className="bg-surface-muted px-5 pb-24 pt-8 sm:px-8 sm:pb-28 sm:pt-12 lg:pb-32">
@@ -44,7 +46,7 @@ export default function JobDetailPage({ slug, locale, page: routePage }) {
           </article>
           <aside className="space-y-6 lg:sticky lg:top-28">
             <section className="rounded-2xl bg-brand-primary p-6 text-white shadow-[0_0.75rem_2rem_var(--brand-primary-shadow-16)]"><h2 className="font-heading text-base font-extrabold">{page.jobDetails}</h2><dl className="mt-5 space-y-4 text-sm"><Info icon={BriefcaseBusiness} label={page.employmentType} value={content.type} /><Info icon={MapPin} label={page.location} value={content.location} /><Info icon={CalendarDays} label={page.deadline} value={content.deadline} /></dl></section>
-            {related?.length > 0 && <section className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm"><h2 className="px-5 py-4 font-heading text-base font-extrabold text-ink">{page.related}</h2><div className="divide-y divide-border">{related.map((item) => { const relatedContent = item.content[locale]; return <Link className="block px-5 py-4 transition hover:bg-surface-muted" key={item.id} to={localizedPath(locale, `jobs/${item.slug}`)}><span className="block text-xs font-bold text-brand-secondary">{relatedContent.type}</span><span className="mt-1 block text-sm font-extrabold leading-6 text-ink">{relatedContent.title}</span></Link>; })}</div></section>}
+            {related?.length > 0 && <section className="overflow-hidden rounded-2xl border border-border/80 bg-white shadow-sm"><h2 className="px-5 py-4 font-heading text-base font-extrabold text-ink">{page.related}</h2><div className="divide-y divide-border">{related.map((item) => { const relatedContent = item.content?.[locale] ?? item.content?.en; if (!relatedContent) return null; return <Link className="block px-5 py-4 transition hover:bg-surface-muted" key={item.id} to={localizedPath(locale, `jobs/${item.slug}`)}><span className="block text-xs font-bold text-brand-secondary">{relatedContent.type}</span><span className="mt-1 block text-sm font-extrabold leading-6 text-ink">{relatedContent.title}</span></Link>; })}</div></section>}
             {related === null && <p role="alert">{m.error} <Button onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button></p>}
           </aside>
         </div>
