@@ -6,6 +6,8 @@ import { localeMetadata, supportedLocales } from "../../../config/site";
 import { localizedPath } from "../../../lib/localizedPath";
 import Button from "../../ui/Button";
 
+const localeCodes = { en: "EN", fa: "DR", ps: "PS" };
+
 export default function LanguageSwitcher({ compact = false, locale, slug, onNavigate }) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +42,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
         size="none"
         variant="unstyled"
       >
-        <span className={`block shrink-0 overflow-hidden rounded-full ${compact ? "size-8" : "size-9 lg:size-8"}`}>
+        <span className={`block shrink-0 overflow-hidden rounded-full ${compact ? "size-7 sm:size-8" : "size-8 lg:size-7"}`}>
           <ReactCountryFlag
             countryCode={currentLanguage.flag}
             svg
@@ -49,6 +51,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
             style={{ height: "100%", width: "100%" }}
           />
         </span>
+        {!compact && <span dir="ltr" className="hidden text-xs font-bold tracking-wide text-ink lg:inline">{localeCodes[locale]}</span>}
         <ChevronDown aria-hidden="true" className={`size-3.5 text-ink transition-transform duration-200 ease-out ${isOpen ? "rotate-180" : "rotate-0"}`} />
       </Button>
 

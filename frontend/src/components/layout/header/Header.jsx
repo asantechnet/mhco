@@ -40,14 +40,14 @@ export default function Header({ locale, slug }) {
 
   return <>
     <div className="bg-brand-primary text-white">
-      <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-3 overflow-hidden px-4 text-[0.6875rem] font-semibold sm:h-9 sm:gap-5 sm:px-8 sm:text-xs lg:px-10 xl:px-0">
+      <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-3 overflow-hidden px-4 text-[0.6875rem] font-semibold sm:h-9 sm:gap-5 sm:px-8 sm:text-xs lg:px-10 xl:px-6 2xl:px-0">
         {email && <a className="flex min-w-0 items-center gap-1.5 truncate transition-opacity hover:opacity-80" dir="ltr" href={`mailto:${email}`}><Mail aria-hidden="true" className="size-3 shrink-0" /><span className="truncate">{email}</span></a>}
         {phone && <a className="flex min-w-0 items-center gap-1.5 truncate border-s border-white/25 ps-3 transition-opacity hover:opacity-80 sm:ps-5" dir="ltr" href={`tel:+${phoneDigits(phone)}`}><Phone aria-hidden="true" className="size-3 shrink-0" /><span className="truncate">{phone}</span></a>}
       </div>
     </div>
 
     <header className="sticky top-0 z-40 border-b border-brand-primary/10 bg-white shadow-[0_0.4rem_1.25rem_var(--brand-primary-shadow-08)]">
-      <div className="relative mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-4 sm:px-8 lg:h-[5.25rem] lg:px-10 xl:px-0">
+      <div className="relative mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-4 sm:px-8 lg:h-[5.25rem] lg:px-10 xl:px-6 2xl:px-0">
         <Link to={localizedPath(locale)} aria-label="MHCO home" className="shrink-0"><MhcoLogo className="h-9 w-auto sm:h-10 lg:h-11" /></Link>
 
         <nav aria-label="Primary navigation" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 xl:flex">
