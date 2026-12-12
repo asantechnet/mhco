@@ -55,12 +55,12 @@ export default function Header({ locale, slug }) {
         </nav>
 
         <div className="ms-auto hidden items-center gap-2 xl:flex">
-          <LanguageSwitcher locale={locale} slug={slug} onNavigate={navigate} />
+          <LanguageSwitcher light locale={locale} slug={slug} onNavigate={navigate} />
           {websiteOptions.showDonateButton && <Link to={localizedPath(locale, "contact-us")} className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-full bg-brand-secondary px-4 text-sm font-extrabold text-white transition hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{t("donate")}</Link>}
         </div>
 
         <div className="ms-auto flex items-center gap-2 xl:hidden">
-          <LanguageSwitcher compact locale={locale} slug={slug} onNavigate={navigate} />
+          <LanguageSwitcher compact light locale={locale} slug={slug} onNavigate={navigate} />
           <IconButton aria-label={t("menu.open")} aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(true)} className="grid size-10 cursor-pointer place-items-center rounded-full bg-brand-primary text-white transition hover:bg-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary" size="none" variant="unstyled"><Menu className="size-5" aria-hidden="true" /></IconButton>
         </div>
       </div>
