@@ -22,7 +22,7 @@ export default function PublicLayout({ locale, slug, children, hideChrome = fals
   }, [locale, hash]);
 
   return (
-    <div className={`locale-${locale} min-h-screen bg-surface`} dir={localeMetadata[locale].direction}>
+    <div className={`locale-${locale} min-h-screen max-w-full overflow-x-clip bg-surface`} dir={localeMetadata[locale].direction}>
       {!hideChrome && <Header locale={locale} slug={slug} />}
       {children}
       {!hideChrome && <Footer locale={locale} />}

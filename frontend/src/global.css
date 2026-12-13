@@ -153,12 +153,18 @@
 html {
   background: var(--surface);
   color: var(--ink);
+  /* Decorative off-canvas elements and transformed drawers must not widen the
+     document. Components that intentionally scroll sideways own that behavior
+     with their local overflow-x-auto containers. */
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
+  max-width: 100%;
   min-width: 20rem;
   margin: 0;
+  overflow-x: clip;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body-family);
@@ -166,6 +172,11 @@ body {
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 button:not(:disabled),
