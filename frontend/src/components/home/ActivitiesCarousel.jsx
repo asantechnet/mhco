@@ -56,7 +56,7 @@ export default function ActivitiesCarousel({ locale }) {
     <section aria-labelledby="home-activities-title" className="home-activities overflow-hidden bg-surface-muted px-5 py-12 sm:px-8 sm:py-16 lg:py-20" dir={direction}>
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center justify-between gap-4">
-            <h2 id="home-activities-title" className="min-w-0 break-words font-heading text-h3 font-extrabold leading-[1.2] tracking-tight text-brand-primary">{content.title}</h2>
+            <h2 id="home-activities-title" className="font-heading text-h3 font-extrabold leading-[1.2] tracking-tight text-brand-primary">{content.title}</h2>
             <div className="flex shrink-0 gap-2">
               <IconButton aria-label={content.previous} className="home-activities__previous grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" ref={previousButtonRef} size="none" variant="unstyled"><ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
               <IconButton aria-label={content.next} className="home-activities__next grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" ref={nextButtonRef} size="none" variant="unstyled"><ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
