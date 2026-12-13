@@ -45,7 +45,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
     <section aria-labelledby="home-blogs-title" className={`home-blogs overflow-hidden bg-surface-muted px-5 sm:px-8 ${compact ? "py-8 sm:py-10 lg:py-12" : "mb-[72px] py-12 sm:mb-[88px] sm:py-16 lg:mb-20 lg:py-20"}`} dir={direction}>
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="home-blogs-title" className={`font-heading font-extrabold leading-[1.2] tracking-tight text-brand-primary ${compact ? "text-h4" : "text-h3"}`}>{sectionTitle}</h2>
+          <h2 id="home-blogs-title" className={`min-w-0 break-words font-heading font-extrabold leading-[1.2] tracking-tight text-brand-primary ${compact ? "text-h4" : "text-h3"}`}>{sectionTitle}</h2>
           <div className="flex shrink-0 gap-2">
             <IconButton aria-label={content.previous} className="home-blogs__previous grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" ref={previousButtonRef} size="none" variant="unstyled"><ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
             <IconButton aria-label={content.next} className="home-blogs__next grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" ref={nextButtonRef} size="none" variant="unstyled"><ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
