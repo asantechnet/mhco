@@ -1,5 +1,6 @@
 # Backend
 backend/.env
+backend/.env.local
 backend/vendor/
 backend/bootstrap/cache/
 backend/storage/*.key
